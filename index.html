@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parivarik Dhaba - Fresh & Delicious Dhaba Style Food</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Background Image */
+        .bg-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                        url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            z-index: -2;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(139, 69, 19, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #FFD700;
+            text-decoration: none;
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #FFD700;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background: #25D366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            animation: whatsapp-bounce 2s infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            background: #128C7E;
+            transform: scale(1.1);
+        }
+
+        @keyframes whatsapp-bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            background: linear-gradient(45deg, #FF4500, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            margin: 0.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #FF4500, #FF6347);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: #333;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        /* Section */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #FF4500;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, #FF4500, #FFD700);
+        }
+
+        /* Menu Section */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .menu-category {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            color: #FF4500;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #FFD700;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item-name {
+            font-weight: 500;
+        }
+
+        .menu-price {
+            color: #FF4500;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            color: #FF4500;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item h3 {
+            color: #FF4500;
+            margin-bottom: 1rem;
+        }
+
+        .phone-link {
+            color: #25D366;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(139, 69, 19, 0.95);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                margin-bottom: 0.5rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .whatsapp-float {
+                width: 55px;
+                height: 55px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 26px;
+            }
+
+            section {
+                padding: 3rem 0;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+        }
+
+        /* Scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background -->
+    <div class="bg-image"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#home" class="logo">🍛 Parivarik Dhaba</a>
+            <button class="nav-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>Parivarik Dhaba</h1>
+        <p>Fresh & Delicious Dhaba Style Food</p>
+        <div>
+            <a href="#menu" class="btn btn-primary">View Menu</a>
+            <a href="https://wa.me/918115030912?text=Hello%20I%20want%20to%20order%20food%20from%20Parivarik%20Dhaba" class="btn btn-secondary" target="_blank">
+                <i class="fab fa-whatsapp"></i> Order on WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section" style="background: rgba(255,255,255,0.95);">
+        <div class="container">
+            <h2 class="section-title">🍲 Full Menu</h2>
+            <div class="menu-grid">
+                <!-- Paneer -->
+                <div class="menu-category">
+                    <h3 class="category-title">🧀 Paneer</h3>
+                    <div class="menu-item"><span>Matar Paneer</span><span>₹80 / ₹160</span></div>
+                    <div class="menu-item"><span>Shahi Paneer</span><span>₹90 / ₹180</span></div>
+                    <div class="menu-item"><span>Sewa Paneer</span><span>₹100 / ₹200</span></div>
+                    <div class="menu-item"><span>Masala Paneer</span><span>₹90 / ₹180</span></div>
+                    <div class="menu-item"><span>Paneer Pyaza</span><span>₹100 / ₹200</span></div>
+                    <div class="menu-item"><span>Paneer Kadhai</span><span>₹100 / ₹200</span></div>
+                    <div class="menu-item"><span>Paneer Bhujia</span><span>₹110 / ₹220</span></div>
+                    <div class="menu-item"><span>Kaju Paneer</span><span>₹125 / ₹250</span></div>
+                    <div class="menu-item"><span>Kaju Paneer Korma</span><span>₹135 / ₹270</span></div>
+                    <div class="menu-item"><span>Paneer Tikka Masala</span><span>₹125 / ₹250</span></div>
+                    <div class="menu-item"><span>Paneer Lajeez</span><span>₹120 / ₹240</span></div>
+                </div>
+
+                <!-- Mushroom -->
+                <div class="menu-category">
+                    <h3 class="category-title">🍄 Mushroom</h3>
+                    <div class="menu-item"><span>Mushroom Matar</span><span>₹90 / ₹180</span></div>
+                    <div class="menu-item"><span>Kaju Mushroom</span><span>₹120 / ₹240</span></div>
+                    <div class="menu-item"><span>Mushroom Do Pyaza</span><span>₹80 / ₹160</span></div>
+                    <div class="menu-item"><span>Mushroom Kadhai</span><span>₹130 / ₹260</span></div>
+                </div>
+
+                <!-- Dal & Rice -->
+                <div class="menu-category">
+                    <h3 class="category-title">🍛 Dal & Rice</h3>
+                    <div class="menu-item"><span>Dal Fry</span><span>₹60</span></div>
+                    <div class="menu-item"><span>Jeera Rice</span><span>₹50 / ₹100</span></div>
+                    <div class="menu-item"><span>Plain Rice</span><span>₹40 / ₹80</span></div>
+                </div>
+
+                <!-- Roti & Others -->
+                <div class="menu-category">
+                    <h3 class="category-title">🥙 Roti & Others</h3>
+                    <div class="menu-item"><span>Plain Roti</span><span>₹6</span></div>
+                    <div class="menu-item"><span>Butter Roti</span><span>₹10</span></div>
+                    <div class="menu-item"><span>Green Salad</span><span>₹30 / ₹60</span></div>
+                    <div class="menu-item"><span>Sada Sabzi</span><span>₹40 / ₹80</span></div>
+                    <div class="menu-item"><span>Aloo Jeera</span><span>₹50 / ₹100</span></div>
+                    <div class="menu-item"><span>Baingan Bharta</span><span>₹50 / ₹100</span></div>
+                    <div class="menu-item"><span>Dry Papad</span><span>₹10</span></div>
+                    <div class="menu-item"><span>Fry Papad</span><span>₹15</span></div>
+                </div>
+
+                <!-- Breakfast -->
+                <div class="menu-category">
+                    <h3 class="category-title">🌅 Breakfast</h3>
+                    <div class="menu-item"><span>Aloo Paratha</span><span>₹60</span></div>
+                    <div class="menu-item"><span>Paneer Paratha</span><span>₹80</span></div>
+                    <div class="menu-item"><span>Plain Paratha</span><span>₹30</span></div>
+                    <div class="menu-item"><span>Pyaz Paratha</span><span>₹50</span></div>
+                    <div class="menu-item"><span>Paneer Pakoda (10 pcs)</span><span>₹120</span></div>
+                    <div class="menu-item"><span>Pyaz Pakoda</span><span>₹60</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" style="background: rgba(255,248,220,0.9);">
+        <div class="container">
+            <h2 class="section-title">👨‍👩‍👧‍👦 About Us</h2>
+            <div class="about-content">
+                <p>Parivarik Dhaba is a family-run dhaba serving fresh & hygienic food with authentic dhaba flavors. 
+                Owned by <strong>Ashok Yadav</strong>, we take pride in preparing every dish with love and traditional recipes.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background: rgba(255,255,255,0.95);">
+        <div class="container">
+            <h2 class="section-title">📞 Contact Us</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Location</h3>
+                    <p>Chandpur, Mirzapur Road<br>Jaunpur</p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>Phone</h3>
+                    <p>
+                        <a href="tel:8115030912" class="phone-link">8115030912</a><br>
+                        <a href="tel:9889112776" class="phone-link">9889112776</a>
+                    </p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>WhatsApp Order</h3>
+                    <p>Quick ordering available<br>
+                        <a href="https://wa.me/918115030912?text=Hello%20I%20want%20to%20order%20food%20from%20Parivarik%20Dhaba" class="phone-link btn btn-primary" target="_blank">Order Now</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Parivarik Dhaba. All rights reserved. | Chandpur, Jaunpur</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/918115030912?text=Hello%20I%20want%
